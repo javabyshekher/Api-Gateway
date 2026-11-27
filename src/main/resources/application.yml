@@ -1,0 +1,44 @@
+server:
+  port: 2222
+spring:
+  application:
+    name: api-gateway
+  main:
+    allow-circular-references: true
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: admin-service
+              uri: lb://ADMIN-API
+              predicates:
+                - Path=/api/admin/**
+
+            - id: user-service
+              uri: lb://USER-API
+              predicates:
+                - Path=/api/user/**
+
+            - id: order-service
+              uri: lb://ORDER-API
+              predicates:
+                - Path=/api/order/**
+
+            - id: notifications-service
+              uri: lb://NOTIFICATIONS-API
+              predicates:
+                - Path=/api/notification/**
+
+            - id: products-listing-service
+              uri: lb://PRODUCTS-LISTING-API
+              predicates:
+                - Path=/api/products/**
+
+  eureka:
+    client:
+      service-url:
+        default-zone: http://localhost:8761/eureka
+    instance:
+      prefer-ip-address: true
+      instance-id: ${spring.cloud.client.ip-address}:${server.port}
